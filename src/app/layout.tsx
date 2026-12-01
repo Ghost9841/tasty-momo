@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils";
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
 import SmoothScroll from "@/components/ui/SmoothScroll";
 import Navbar from "@/components/ui/bar/Navbar";
+import BackToTop from "../components/BackToTop";
+import Footer from "@/components/ui/bar/Footer";
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
@@ -34,7 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothCursor />
         <SmoothScroll>
           {children}
+          <BackToTop/>
         </SmoothScroll>
+        <Footer/>
       </body>
     </html>
   );

@@ -18,7 +18,6 @@ export default function Home() {
         <ExpertChef/>
         <Testimonials/>
         <Newsletter/>
-        <Footer/>
       </div>
     </MotionProvider>
   );
