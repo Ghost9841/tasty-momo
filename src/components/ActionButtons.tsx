@@ -1,20 +1,28 @@
 import { serif } from '@/lib/fonts'
+import { Button } from './ui/button'
 
 // The navy "Menu" + orange "Book a table" pair used in the hero, welcome and chef sections.
 const ActionButtons = ({ className = '' }: { className?: string }) => {
   return (
-    <div className={`flex flex-wrap gap-4 ${className}`}>
+    <div className={`flex flex-wrap gap-2 ${className}`}>
       <a
-        href="#menu"
-        className={`${serif.className} rounded-lg bg-[#121b2b] px-8 py-3.5 text-sm font-medium text-white shadow-[0_14px_24px_-8px_rgba(18,27,43,0.45)] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121b2b]`}
+        href="/menu"
       >
-        Menu
+        <Button
+          className="bg-[#121b2b] text-white shadow-lg shadow-[#121b2b]/20 hover:bg-[#121b2b]/90 rounded-bl-none rounded-tr-none px-6 py-6 shadow-sm"
+        >
+
+          Menu
+        </Button>
       </a>
       <a
-        href="#booking"
-        className={`${serif.className} rounded-lg bg-[#ee7125] px-8 py-3.5 text-sm font-medium text-white shadow-[0_14px_24px_-8px_rgba(238,113,37,0.55)] transition hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ee7125]`}
+        href="/booking"
       >
-        Book a table
+        <Button
+          className="bg-[#ee7125] text-white hover:bg-[#d96019] rounded-bl-none rounded-tr-none px-6 py-6 shadow-sm"
+        >
+          Book a table
+        </Button>
       </a>
     </div>
   )

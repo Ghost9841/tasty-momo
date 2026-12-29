@@ -6,6 +6,7 @@ import { Gelasio, Inter } from 'next/font/google'
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
 import { Button } from '@/components/ui/button'
 import { Reveal, MaskText, ease } from '@/lib/motion'
+import ActionButtons from '@/components/ActionButtons'
 
 // Serif for headline + buttons, clean sans for body copy
 const serif = Gelasio({ subsets: ['latin'], weight: ['500', '600', '700'] })
@@ -85,13 +86,8 @@ const HeroSection = () => {
           </Reveal>
 
           {/* Buttons: soft coloured shadows are what give them the "floating" look */}
-          <Reveal immediate delay={0.9} className="mt-10 flex flex-wrap gap-4">
-            <Button className="bg-[#121b2b] text-white shadow-lg shadow-[#121b2b]/20 hover:bg-[#121b2b]/90">
-              Menu
-            </Button>
-            <Button className="bg-[#ee7125] text-white shadow-lg shadow-[#ee7125]/20 hover:bg-[#ee7125]/90">
-              Book a table
-            </Button>
+          <Reveal immediate delay={0.9} className="mt-10 flex flex-wrap gap-2">
+            <ActionButtons />
           </Reveal>
 
           {/* Socials + trailing line */}
