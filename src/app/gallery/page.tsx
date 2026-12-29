@@ -9,7 +9,7 @@ const GalleryPage = () => {
             <main className={`${sans.className}`}>
                 <section className="relative isolate overflow-hidden bg-[#f3f5f4] pb-24 pt-20">
 
-                    <div>GalleryPage
+                    <div>
                         {/* Faint sketches, same as the landing page */}
                         <Reveal
                             from="scale"

@@ -19,16 +19,15 @@ import Image from 'next/image'
 import TastyMomoLogo from '@/../public/Tasty_momos_logo.png'
 
 const navLinks = [
-    { href: '/menu', title: 'Menu', number: '01' },
-    { href: '/events', title: 'Events', number: '02' },
-    { href: '/gallery', title: 'Gallery', number: '03' },
-    { href: '/about', title: 'About', number: '04' },
+    { href: '/', title: 'Home', number: '01' },
+    { href: '/menu', title: 'Menu', number: '02' },
+    { href: '/about', title: 'About', number: '03' },
+    { href: '/gallery', title: 'Gallery', number: '04' },
     { href: '/contact', title: 'Contact', number: '05' },
 ]
 const mobilenavLinks = [
     { href: '/', title: 'Home', number: '00' },
     { href: '/menu', title: 'Menu', number: '01' },
-    { href: '/events', title: 'Events', number: '02' },
     { href: '/gallery', title: 'Gallery', number: '03' },
     { href: '/about', title: 'About', number: '04' },
     { href: '/contact', title: 'Contact', number: '05' },
