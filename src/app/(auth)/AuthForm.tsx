@@ -2,7 +2,7 @@
 
 import { useActionState } from 'react'
 import Link from 'next/link'
-import type { AuthState } from '../../(admin)/files/actions'
+import type { AuthState } from './actions'
 
 const field =
   'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#121b2b] outline-none transition placeholder:text-slate-400 focus:border-[#121b2b] focus:ring-2 focus:ring-[#121b2b]/10'

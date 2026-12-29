@@ -1,6 +1,8 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { requireAdmin } from '@/lib/auth'
+import { requireAdmin } from '@/lib/require-admin'
+import { signOut } from '../(auth)/actions'
 
 export const metadata: Metadata = {
   title: 'Dashboard | Tasty Momos',
@@ -13,9 +15,13 @@ const links = [
   { href: '/dashboard/hero', label: 'Hero dishes' },
 ]
 
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+// Reads the session cookie, so it must live inside <Suspense> (request-time work).
+async function AdminGate({ children }: { children: React.ReactNode }) {
   await requireAdmin()
+  return <>{children}</>
+}
 
+export default function AdminLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#f3f5f4] text-[#121b2b]">
       <header className="border-b border-black/5 bg-white">
@@ -28,19 +34,24 @@ export default async function AdminLayout({ children }: { children: React.ReactN
               </Link>
             ))}
           </nav>
-          <a href="/menu" target="_blank" className="ml-auto text-sm text-[#ee7125] hover:underline">
-            View live menu ↗
-          </a>
+          <div className="ml-auto flex items-center gap-4 text-sm">
+            <a href="/menu" target="_blank" className="text-[#ee7125] hover:underline">
+              View live menu ↗
+            </a>
+            <form action={signOut}>
+              <button type="submit" className="text-slate-500 transition hover:text-[#121b2b]">
+                Sign out
+              </button>
+            </form>
+          </div>
         </div>
       </header>
 
-      {process.env.NODE_ENV !== 'production' && (
-        <p className="bg-amber-100 px-6 py-2 text-center text-xs text-amber-900">
-          Login isn&rsquo;t set up yet. This dashboard is only open while running locally and shows a 404 in production.
-        </p>
-      )}
-
-      <main className="mx-auto max-w-4xl px-6 py-10">{children}</main>
+      <main className="mx-auto max-w-4xl px-6 py-10">
+        <Suspense fallback={<p className="text-sm text-slate-500">Checking access…</p>}>
+          <AdminGate>{children}</AdminGate>
+        </Suspense>
+      </main>
     </div>
   )
 }
