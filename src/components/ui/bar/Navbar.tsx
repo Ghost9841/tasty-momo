@@ -14,6 +14,9 @@ import {
     SheetTrigger,
     SheetClose,
 } from '@/components/ui/sheet'
+import Image from 'next/image'
+
+import TastyMomoLogo from '@/../public/Tasty_momos_logo.png'
 
 const navLinks = [
     { href: '/menu', title: 'Menu', number: '01' },
@@ -62,8 +65,7 @@ const Navbar = () => {
 
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-3 text-2xl font-bold">
-                        <Utensils className="text-[#ee7125]" size={28} />
-                        Logo
+                        <Image src={TastyMomoLogo} alt='Logo Image' height={256} width={128}/>
                     </Link>
 
                     {/* Desktop Navigation */}

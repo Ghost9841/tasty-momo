@@ -182,7 +182,7 @@ const HeroSection = () => {
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
             >
               <Image
-                src="/landingpage/dish-2-1.png"
+                src="/landingpage/Momo_Platter_with_Dipping_Sauce.png"
                 alt="Plate of fresh papaya salad"
                 width={420}
                 height={420}
