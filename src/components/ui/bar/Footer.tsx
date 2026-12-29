@@ -3,6 +3,9 @@ import { Soup } from 'lucide-react'
 import { serif, sans } from '@/lib/fonts'
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
 
+import TastyMomoLogo from '@/../public/Tasty_momos_logo.png'
+
+
 const navigation = [
   { label: 'Menu', href: '#menu' },
   { label: 'About us', href: '#welcome' },
@@ -37,13 +40,17 @@ const Footer = () => {
         {/* Brand + opening hours */}
         <div>
           <a href="/" className={`${serif.className} flex items-center gap-2 text-xl font-bold`}>
-            <Soup className="text-[#ee7125]" aria-hidden />
-            Logo
+            <Image src={TastyMomoLogo} alt='Logo Image' height={256} width={128} />
           </a>
+          <h1 className='font-bold text-xl'>
+            Tasty Momo
+            </h1>
+          <p className='font-semibold text-sm'>Himalayan Taste in Nepalese Cusine</p>
+          
           <p className="mt-5 max-w-xs text-xs leading-6 text-slate-500">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
             incididunt ut labore et dolore.{' '}
-            <a href="#welcome" className="underline underline-offset-2 hover:text-[#121b2b]">Learn more</a>
+            <a href="/about" className="underline underline-offset-2 hover:text-[#121b2b]">Learn more</a>
           </p>
 
           <h3 className="mt-8 text-[10px] font-semibold uppercase tracking-wider">Opening hours</h3>
