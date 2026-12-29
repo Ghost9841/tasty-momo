@@ -13,10 +13,9 @@ import {
 import { Play, ShoppingBag } from "lucide-react";
 import { Barlow_Condensed } from "next/font/google";
 import { Button } from "@/components/ui/button";
-import { DISHES } from "./dataMomo";
+import type { Dish } from "./dataMomo";
 import InfoMenucard from "./InfoCardMenu";
 import ThumbnailRail from "./ThumbnailRail";
-
 
 const display = Barlow_Condensed({
   subsets: ["latin"],
@@ -68,17 +67,19 @@ const group: Variants = {
 /* so the wheel always keeps spinning in one direction                 */
 /* ------------------------------------------------------------------ */
 export function MomoShowcaseView({
+  dishes,
   turn,
   onTurn,
 }: {
+  dishes: Dish[];
   turn: number;
   onTurn: (t: number) => void;
 }) {
   const reduce = useReducedMotion();
-  const n = DISHES.length;
+  const n = dishes.length;
   const step = 360 / n;
   const active = mod(turn, n);
-  const dish = DISHES[active];
+  const dish = dishes[active];
 
   const move = reduce ? { duration: 0 } : { duration: 1.1, ease };
 
@@ -134,7 +135,7 @@ export function MomoShowcaseView({
           animate={{ rotate: -turn * step }}
           transition={move}
         >
-          {DISHES.map((d, i) => {
+          {dishes.map((d, i) => {
             const theta = START + i * step;
             const isActive = i === active;
             return (
@@ -202,7 +203,7 @@ export function MomoShowcaseView({
                 className="font-sans text-neutral-600"
                 style={{ fontSize: "1.1cqw", marginBottom: "0.8cqw" }}
               >
-                #{active + 1} most loved
+                Momo {active + 1} / {n}
               </motion.p>
               <motion.h2
                 variants={wipe}
@@ -241,7 +242,7 @@ export function MomoShowcaseView({
         <InfoMenucard dish={dish} />
 
         <ThumbnailRail
-          dishes={DISHES}
+          dishes={dishes}
           active={active}
           onSelect={goto}
           onPrev={() => onTurn(turn - 1)}
@@ -253,14 +254,15 @@ export function MomoShowcaseView({
 }
 
 /* Default: click / arrow keys drive it */
-export default function MomoShowcase() {
+export default function MomoShowcase({ dishes }: { dishes: Dish[] }) {
   const [turn, setTurn] = useState(0);
-  return <MomoShowcaseView turn={turn} onTurn={setTurn} />;
+  if (dishes.length === 0) return null; // nothing active in the database
+  return <MomoShowcaseView dishes={dishes} turn={turn} onTurn={setTurn} />;
 }
 
 /* Optional: scroll drives it. Pinned stage, one dish per screen of scroll.
    This is where Lenis earns its place: smooth scroll gives smooth progress. */
-export function MomoShowcaseScroll() {
+export function MomoShowcaseScroll({ dishes }: { dishes: Dish[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const [turn, setTurn] = useState(0);
   const { scrollYProgress } = useScroll({
@@ -268,12 +270,12 @@ export function MomoShowcaseScroll() {
     offset: ["start start", "end end"],
   });
   useMotionValueEvent(scrollYProgress, "change", (v) =>
-    setTurn(Math.min(DISHES.length - 1, Math.floor(v * DISHES.length)))
+    setTurn(Math.min(dishes.length - 1, Math.floor(v * dishes.length)))
   );
   return (
-    <div ref={ref} className="relative" style={{ height: `${DISHES.length * 100}vh` }}>
+    <div ref={ref} className="relative" style={{ height: `${dishes.length * 100}vh` }}>
       <div className="sticky top-0 flex h-screen items-center">
-        <MomoShowcaseView turn={turn} onTurn={setTurn} />
+        <MomoShowcaseView dishes={dishes} turn={turn} onTurn={setTurn} />
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ import {
 import { useLenis } from "lenis/react";
 import { Barlow_Condensed } from "next/font/google";
 import { Card, CardContent } from "@/components/ui/card";
-import { MENU, type Block, type Item, type Section } from "./menuData";
+import type { Block, Item, Section } from "./menuData";
 
 const display = Barlow_Condensed({
   subsets: ["latin"],
@@ -44,9 +44,11 @@ const inView = {
 
 /* ---------- sticky category nav with scroll-spy ---------- */
 function CategoryNav({
+  sections,
   active,
   onPick,
 }: {
+  sections: Section[];
   active: string;
   onPick: (id: string) => void;
 }) {
@@ -71,9 +73,9 @@ function CategoryNav({
     >
       <div
         ref={barRef}
-        className="relative mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-3 scrollbar-none"
+        className="relative mx-auto flex max-w-7xl gap-1 overflow-x-auto px-4 py-3 [scrollbar-width:none]"
       >
-        {MENU.map((s) => {
+        {sections.map((s) => {
           const isActive = s.id === active;
           return (
             <button
@@ -110,14 +112,23 @@ function Row({ item }: { item: Item }) {
       className="flex items-baseline gap-3 py-3.5"
     >
       <div className="min-w-0">
-        <p className="font-medium text-neutral-900">{item.name}</p>
+        <p className="font-medium">
+          <span className={item.soldOut ? "text-neutral-400 line-through" : "text-neutral-900"}>
+            {item.name}
+          </span>
+          {item.soldOut && (
+            <span className="ml-2 rounded-full bg-black/5 px-2 py-0.5 text-xs text-neutral-500">
+              Sold out
+            </span>
+          )}
+        </p>
         {item.note && <p className="text-sm text-neutral-500">{item.note}</p>}
       </div>
       <span
         aria-hidden
         className="h-0 min-w-6 flex-1 border-b border-dotted border-neutral-300"
       />
-      <span className="font-semibold tabular-nums text-neutral-900">{item.price}</span>
+      <span className={`font-semibold tabular-nums ${item.soldOut ? "text-neutral-400" : "text-neutral-900"}`}>{item.price}</span>
     </motion.li>
   );
 }
@@ -125,10 +136,17 @@ function Row({ item }: { item: Item }) {
 function CardItem({ item, accent }: { item: Item; accent: string }) {
   return (
     <motion.li variants={rise} whileHover={{ y: -4 }}>
-      <Card className="h-full border-black/5 bg-white/70 shadow-sm">
+      <Card className={`h-full border-black/5 bg-white/70 shadow-sm ${item.soldOut ? "opacity-60" : ""}`}>
         <CardContent className="p-6">
           <div className="flex items-start justify-between gap-4">
-            <h4 className="text-lg font-semibold leading-snug">{item.name}</h4>
+            <h4 className="text-lg font-semibold leading-snug">
+              {item.name}
+              {item.soldOut && (
+                <span className="ml-2 rounded-full bg-black/5 px-2 py-0.5 align-middle text-xs font-normal text-neutral-500">
+                  Sold out
+                </span>
+              )}
+            </h4>
             <span
               className="rounded-full px-3 py-1 text-sm font-semibold tabular-nums text-neutral-900"
               style={{ background: `${accent}55` }}
@@ -206,7 +224,7 @@ function MenuSection({ section, index }: { section: Section; index: number }) {
     >
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-48 top-8 size-120 rounded-full border-[5rem] opacity-20"
+        className="pointer-events-none absolute -right-48 top-8 size-[30rem] rounded-full border-[5rem] opacity-20"
         style={{ y: ringY, borderColor: accent }}
       />
 
@@ -247,8 +265,8 @@ function MenuSection({ section, index }: { section: Section; index: number }) {
 }
 
 /* ---------- the whole menu ---------- */
-export default function MenuSections() {
-  const [active, setActive] = useState(MENU[0].id);
+export default function MenuSections({ sections }: { sections: Section[] }) {
+  const [active, setActive] = useState(sections[0]?.id ?? "");
   const lenis = useLenis(); // undefined if SmoothScroll isn't mounted; we fall back below
 
   // scroll-spy: the section crossing the middle of the screen is "active"
@@ -257,12 +275,12 @@ export default function MenuSections() {
       (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: "-45% 0px -50% 0px" }
     );
-    MENU.forEach((s) => {
+    sections.forEach((s) => {
       const el = document.getElementById(s.id);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [sections]);
 
   const go = (id: string) => {
     const el = document.getElementById(id);
@@ -274,8 +292,8 @@ export default function MenuSections() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="bg-[#F6F4F0]">
-        <CategoryNav active={active} onPick={go} />
-        {MENU.map((s, i) => (
+        <CategoryNav sections={sections} active={active} onPick={go} />
+        {sections.map((s, i) => (
           <MenuSection key={s.id} section={s} index={i} />
         ))}
       </div>

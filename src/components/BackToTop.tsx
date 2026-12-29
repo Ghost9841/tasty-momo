@@ -62,9 +62,9 @@ export default function BackToTop() {
             {/* Menu popover: nothing heavy loads until someone chooses the PDF */}
             <Popover open={menuOpen} onOpenChange={setMenuOpen}>
               <PopoverTrigger>
-                <button type="button" aria-label="Menu options" title="Menu" className={btn}>
+                <p aria-label="Menu options" title="Menu" className={btn}>
                   <FileText size={20} />
-                </button>
+                </p>
               </PopoverTrigger>
               <PopoverContent
                 side="left"

@@ -1,5 +1,6 @@
-/* The whole menu. To add a section, add an object to MENU: the nav pill,
-   scroll-spy, animations and accent colour all come for free.
+/* SEED DATA ONLY. The live menu now comes from the database (src/db/queries.ts).
+   This file is just what `npm run db:seed` loads once. Change prices in the dashboard, not here.
+   layout notes below still apply to the section data:
    layout "list"  = rows with a dotted leader and price (simple items)
    layout "cards" = cards with an "includes" list (sets and platters)       */
 
@@ -8,6 +9,7 @@ export type Item = {
   price: string;
   note?: string;
   includes?: string[];
+  soldOut?: boolean; // set from the database
 };
 export type Block = { title?: string; note?: string; items: Item[] };
 export type Section = {
