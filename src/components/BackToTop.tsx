@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -11,20 +12,27 @@ import {
   useReducedMotion,
   useScroll,
 } from 'framer-motion'
-import { ChevronUp, Headset } from 'lucide-react'
+import { ChevronUp, FileText, Headset } from 'lucide-react'
 import { useLenis } from 'lenis/react'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ease } from '@/lib/motion'
 
 const SHOW_AFTER = 400 // px scrolled before the pill appears
+// public/whatsapp/Menu_Tasty_Momos_2.pdf is served from the site root, without "public"
+const MENU_PDF = '/whatsapp/Menu_Tasty_Momos_2.pdf'
+const MENU_PDF_SIZE = '2 MB' // update after you compress it
+// Optional: a small JPG/WebP of the menu's first page (~100 KB) shown in the popover. null = no preview.
+const MENU_PREVIEW: string | null = '/MenuTastyMomos-01.jpeg' // e.g. '/whatsapp/menu-cover.webp'
 
 const btn =
   'flex size-10 items-center justify-center rounded-full text-[#121b2b] transition hover:bg-[#ee7125]/10 hover:text-[#ee7125] active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ee7125]'
 
 /* Floating pill, bottom-right on every page. Appears after you scroll down.
-   Top button = back to top. Headset = link to /contact (hidden on the contact page itself;
-   delete that block if you only want the arrow). */
+   Top button = back to top. Document button = popover with "Browse the menu" and the PDF.
+   Headset = link to /contact (hidden on the contact page itself). Delete any block you don't want. */
 export default function BackToTop() {
   const [show, setShow] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
   const lenis = useLenis() // undefined if SmoothScroll isn't mounted, we fall back below
   const reduce = useReducedMotion()
   const pathname = usePathname()
@@ -51,6 +59,57 @@ export default function BackToTop() {
             <button type="button" onClick={toTop} aria-label="Back to top" className={btn}>
               <ChevronUp size={20} />
             </button>
+            {/* Menu popover: nothing heavy loads until someone chooses the PDF */}
+            <Popover open={menuOpen} onOpenChange={setMenuOpen}>
+              <PopoverTrigger>
+                <button type="button" aria-label="Menu options" title="Menu" className={btn}>
+                  <FileText size={20} />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                side="left"
+                align="end"
+                sideOffset={14}
+                className="w-72 rounded-2xl border-black/5 bg-white p-4 shadow-[0_20px_40px_-20px_rgba(18,27,43,0.35)]"
+              >
+                <p className="text-sm font-semibold text-[#121b2b]">Our menu</p>
+                <p className="mt-1 text-xs leading-5 text-slate-500">
+                  Browse it online, or open the printable PDF.
+                </p>
+
+                {MENU_PREVIEW && (
+                  <a
+                    href={MENU_PDF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative mt-3 block aspect-[3/4] overflow-hidden rounded-xl bg-slate-100"
+                  >
+                    <Image src={MENU_PREVIEW} alt="Menu preview" fill sizes="256px" className="object-cover" />
+                  </a>
+                )}
+
+                <div className="mt-4 grid gap-2">
+                  {pathname !== '/menu' && (
+                    <Link
+                      href="/menu"
+                      onClick={() => setMenuOpen(false)}
+                      className="rounded-lg bg-[#121b2b] px-4 py-2.5 text-center text-sm text-white transition hover:bg-[#121b2b]/90"
+                    >
+                      Browse the menu
+                    </Link>
+                  )}
+                  <a
+                    href={MENU_PDF}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMenuOpen(false)}
+                    className="rounded-lg border border-slate-200 px-4 py-2.5 text-center text-sm text-[#121b2b] transition hover:border-[#ee7125] hover:text-[#ee7125]"
+                  >
+                    Open PDF <span className="text-slate-400">({MENU_PDF_SIZE})</span>
+                  </a>
+                </div>
+              </PopoverContent>
+            </Popover>
             {pathname !== '/contact' && (
               <Link href="/contact" aria-label="Contact us" className={btn}>
                 <Headset size={20} />
