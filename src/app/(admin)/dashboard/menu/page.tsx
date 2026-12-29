@@ -1,8 +1,8 @@
 import { Suspense } from 'react'
 import { getAdminMenu } from '@/db/admin-queries';
 import { requireAdmin } from '@/lib/auth'
-import MenuItemRow from './MenuItemRow'
-import AddItemForm from './AddItemForm'
+import MenuItemRow from '../MenuItemRow'
+import AddItemForm from '../AddItemForm'
 
 export const metadata = { title: 'Menu | Dashboard' }
 

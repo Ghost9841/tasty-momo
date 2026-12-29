@@ -1,7 +1,7 @@
 import { Suspense } from 'react'
 import { getAdminHero } from '@/db/admin-queries'
 import { requireAdmin } from '@/lib/auth'
-import HeroDishForm from './HeroDishForm'
+import HeroDishForm from '../HeroDishForm'
 
 export const metadata = { title: 'Hero dishes | Dashboard' }
 

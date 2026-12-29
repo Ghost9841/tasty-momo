@@ -11,11 +11,10 @@ export async function requireAdmin() {
   const user = data?.user
   if (!user) redirect('/sign-in')
 
-  const allowed = (process.env.ADMIN_USER_IDS ?? '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean)
-  if (!allowed.includes(user.id)) notFound()
+  
+  if (user.role !== "admin") {
+    notFound();
+  }
 
   return user
 }
