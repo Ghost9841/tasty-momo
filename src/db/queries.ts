@@ -6,8 +6,8 @@ import { categories, heroDishes, menuItems } from './schema'
 import { formatPrice } from '@/lib/price'
 // Same shapes the components already use, so they barely change.
 // (These point at the folder your seed script imports from. Adjust if yours differs.)
-import type { Item, Section } from '@/app/menu/menuData'
-import type { Dish } from '@/app/menu/dataMomo'
+import type { Item, Section } from '@/app/(main)/menu/menuData'
+import type { Dish } from '@/app/(main)/menu/dataMomo'
 
 /* Both functions are cached ("use cache") so the /menu page can be built ahead of time.
    - cacheTag: the dashboard calls updateTag('menu') / updateTag('hero') after a save,

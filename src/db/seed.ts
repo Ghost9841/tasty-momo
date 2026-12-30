@@ -9,8 +9,8 @@ import { drizzle } from 'drizzle-orm/neon-http'
 import { count } from 'drizzle-orm'
 import * as schema from './schema'
 // TODO: adjust these two paths to where your files actually live
-import { MENU } from '../app/menu/menuData'
-import { DISHES } from '../app/menu/dataMomo'
+import { MENU } from '../app/(main)/menu/menuData'
+import { DISHES } from '../app/(main)/menu/dataMomo'
 
 // "£7.99" -> 799
 const toPence = (p: string) => Math.round(parseFloat(p.replace(/[^0-9.]/g, '')) * 100)
