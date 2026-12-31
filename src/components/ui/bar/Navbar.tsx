@@ -21,6 +21,7 @@ import TastyMomoLogo from '@/../public/Tasty_momos_logo.png'
 const navLinks = [
     { href: '/', title: 'Home', number: '01' },
     { href: '/menu', title: 'Menu', number: '02' },
+    { href: '/events', title: 'Events', number: '02' },
     { href: '/about', title: 'About', number: '03' },
     { href: '/gallery', title: 'Gallery', number: '04' },
     { href: '/contact', title: 'Contact', number: '05' },

@@ -5,7 +5,8 @@ import { eq, max } from 'drizzle-orm'
 import { db } from '@/db'
 import { heroDishes, menuItems } from '@/db/schema'
 import { parsePrice } from '@/lib/price'
-import { requireAdmin } from '@/lib/auth'
+import { requireAdmin } from '@/lib/require-admin'
+import { isAllowedImageUrl } from '@/lib/images'
 import type { ActionState } from './types'
 
 /* Every action starts with requireAdmin(). After a write, updateTag() throws away the
@@ -84,11 +85,13 @@ export async function saveHeroDish(fd: FormData): Promise<ActionState> {
   const accent = text(fd.get('accent'))
   const line1 = text(fd.get('line1'))
   const line2 = text(fd.get('line2'))
+  const imageUrl = text(fd.get('imageUrl'))
 
   if (!Number.isInteger(id)) return { ok: false, message: 'Unknown dish' }
   if (!line1 || !line2) return { ok: false, message: 'Both title lines are required' }
   if (pricePence === null) return { ok: false, message: 'Enter a price like 7.99' }
   if (!/^#[0-9a-fA-F]{6}$/.test(accent)) return { ok: false, message: 'Pick a valid colour' }
+  if (!isAllowedImageUrl(imageUrl)) return { ok: false, message: 'That photo isn\'t allowed. Upload it again.' }
 
   await db
     .update(heroDishes)
@@ -96,6 +99,7 @@ export async function saveHeroDish(fd: FormData): Promise<ActionState> {
       line1,
       line2,
       accent,
+      imageUrl,
       pricePence,
       tagline: text(fd.get('tagline')),
       blurb: text(fd.get('blurb')),

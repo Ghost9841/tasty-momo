@@ -1,9 +1,10 @@
-import '../(main)/globals.css'
+import '../globals.css'
 import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { requireAdmin } from '@/lib/require-admin'
 import { signOut } from '../(auth)/actions'
+import { SmoothCursor } from '@/components/ui/smooth-cursor'
 
 export const metadata: Metadata = {
   title: 'Dashboard | Tasty Momos',
@@ -37,6 +38,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   </Link>
                 ))}
               </nav>
+                      <SmoothCursor />
+              
               <div className="ml-auto flex items-center gap-4 text-sm">
                 <a href="/menu" target="_blank" className="text-[#ee7125] hover:underline">
                   View live menu ↗

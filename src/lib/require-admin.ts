@@ -1,19 +1,27 @@
+
 import 'server-only'
 import { notFound, redirect } from 'next/navigation'
 import { auth } from '@/lib/auth/server'
 
-/* Call at the top of the admin gate AND at the top of every admin server action.
-   Signing up is open to anyone (the auth endpoint is public), so being signed in is NOT enough.
-   Only users whose id is listed in ADMIN_USER_IDS (comma-separated, set on the server) get in.
-   If ADMIN_USER_IDS is empty, nobody does. */
+/* For API routes */
+export async function getAdmin() {
+  const { data } = await auth.getSession()
+  const user = data?.user
+
+  return user?.role === 'admin' ? user : null
+}
+
+/* For Server Components */
 export async function requireAdmin() {
   const { data } = await auth.getSession()
   const user = data?.user
-  if (!user) redirect('/sign-in')
 
-  
-  if (user.role !== "admin") {
-    notFound();
+  if (!user) {
+    redirect('/sign-in')
+  }
+
+  if (user.role !== 'admin') {
+    notFound()
   }
 
   return user

@@ -1,10 +1,10 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import Image from 'next/image'
-import { saveHeroDish } from './actions'
-import type { ActionState } from './types'
-import { card, input, label, primaryBtn } from './ui'
+import ImageUploader from '@/components/admin/ImageUploader'
+import { saveHeroDish } from '../actions'
+import type { ActionState } from '../types'
+import { card, input, label, primaryBtn } from '../ui'
 
 type Dish = {
   id: number
@@ -22,6 +22,8 @@ type Dish = {
 export default function HeroDishForm({ dish }: { dish: Dish }) {
   const [pending, start] = useTransition()
   const [state, setState] = useState<ActionState | null>(null)
+  const [imageUrl, setImageUrl] = useState(dish.imageUrl)
+  const photoChanged = imageUrl !== dish.imageUrl
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -38,10 +40,20 @@ export default function HeroDishForm({ dish }: { dish: Dish }) {
   return (
     <form onSubmit={onSubmit} className={`${card} grid gap-3 sm:grid-cols-2`}>
       <input type="hidden" name="id" value={dish.id} />
+      <input type="hidden" name="imageUrl" value={imageUrl} />
 
       <div className="flex items-center gap-4 sm:col-span-2">
-        <Image src={dish.imageUrl} alt="" width={64} height={64} className="size-16 rounded-full object-cover" />
-        <p className="text-xs text-slate-500">Photo upload comes in the next step.</p>
+        {/* plain <img>: a preview doesn't need Next's image optimiser */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={imageUrl} alt="" className="size-16 rounded-full object-cover ring-1 ring-black/5" />
+        <div>
+          <ImageUploader onUploaded={setImageUrl} />
+          <p className="mt-1 text-xs text-slate-500">
+            {photoChanged
+              ? 'New photo ready. Press Save to publish it.'
+              : 'A square PNG with a transparent background looks best.'}
+          </p>
+        </div>
       </div>
 
       <div>
