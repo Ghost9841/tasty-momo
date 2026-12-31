@@ -1,62 +1,104 @@
+
 'use client'
 
 import Image from 'next/image'
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Gelasio, Inter } from 'next/font/google'
 import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
-import { Button } from '@/components/ui/button'
+
 import { Reveal, MaskText, ease } from '@/lib/motion'
 import ActionButtons from '@/components/ActionButtons'
 
-// Serif for headline + buttons, clean sans for body copy
-const serif = Gelasio({ subsets: ['latin'], weight: ['500', '600', '700'] })
-const sans = Inter({ subsets: ['latin'] })
+// Fonts
+const serif = Gelasio({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+})
 
+const sans = Inter({
+  subsets: ['latin'],
+})
+
+// Social links
 const socials = [
-  { label: 'Facebook', Icon: FaFacebook, href: '#' },
-  { label: 'Instagram', Icon: FaInstagram, href: '#' },
-  { label: 'Twitter', Icon: FaTwitter, href: '#' },
+  {
+    label: 'Facebook',
+    Icon: FaFacebook,
+    href: '#',
+  },
+  {
+    label: 'Instagram',
+    Icon: FaInstagram,
+    href: '#',
+  },
+  {
+    label: 'Twitter',
+    Icon: FaTwitter,
+    href: '#',
+  },
 ]
 
+// Reusable decorative image settings
+const decorativeImageStyle = {
+  width: 'auto',
+  height: 'auto',
+} as const
+
 const HeroSection = () => {
+  const shouldReduceMotion = useReducedMotion()
+
   return (
     <section
       id="hero"
       className={`${sans.className} relative isolate overflow-hidden bg-white`}
     >
-      {/* Thin decorative arcs, top-left: they draw themselves in */}
+      {/* Decorative circular arcs */}
       <svg
-        aria-hidden
-        className="pointer-events-none absolute -left-40 -top-100 -z-10 h-[640px] w-[640px] text-gray-300"
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 -top-100 -z-10 h-160 w-160 text-gray-300"
         viewBox="0 0 640 640"
         fill="none"
         stroke="currentColor"
         strokeWidth="1"
       >
-        {[300, 360, 420].map((r, i) => (
+        {[300, 360, 420].map((radius, index) => (
           <motion.circle
-            key={r}
+            key={radius}
             cx="320"
             cy="320"
-            r={r}
-            initial={{ pathLength: 0, opacity: 0 }}
+            r={radius}
+            initial={
+              shouldReduceMotion
+                ? { pathLength: 1, opacity: 1 }
+                : { pathLength: 0, opacity: 0 }
+            }
             animate={{ pathLength: 1, opacity: 1 }}
-            transition={{ duration: 2.4, ease, delay: i * 0.25 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 2.4,
+              ease,
+              delay: shouldReduceMotion ? 0 : index * 0.25,
+            }}
           />
         ))}
       </svg>
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-6 py-20 lg:grid-cols-2 lg:px-12 lg:py-28">
-        {/* ───────── LEFT: copy ───────── */}
+
+        {/* LEFT CONTENT */}
         <div className="relative">
-          {/* Circular rotating badge */}
+
+          {/* Rotating circular badge */}
           <Reveal immediate from="scale" className="w-fit">
             <motion.svg
-              aria-hidden
+              aria-hidden="true"
               viewBox="0 0 100 100"
               className="mb-4 h-24 w-24 text-[#121b2b]"
-              animate={{ rotate: 360 }}
-              transition={{ repeat: Infinity, duration: 24, ease: 'linear' }}
+              animate={shouldReduceMotion ? undefined : { rotate: 360 }}
+              transition={{
+                repeat: Infinity,
+                duration: 24,
+                ease: 'linear',
+              }}
             >
               <defs>
                 <path
@@ -64,12 +106,21 @@ const HeroSection = () => {
                   d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"
                 />
               </defs>
-              <text fontSize="16" fontWeight="600" letterSpacing="5" fill="currentColor">
-                <textPath href="#badge-circle">FOODSDELICIOSE</textPath>
+
+              <text
+                fontSize="16"
+                fontWeight="600"
+                letterSpacing="5"
+                fill="currentColor"
+              >
+                <textPath href="#badge-circle">
+                  FOODSDELICIOSE
+                </textPath>
               </text>
             </motion.svg>
           </Reveal>
 
+          {/* Main heading */}
           <MaskText
             as="h1"
             immediate
@@ -78,42 +129,61 @@ const HeroSection = () => {
             className={`${serif.className} text-5xl font-semibold leading-[1.1] tracking-tight text-[#121b2b] md:text-6xl`}
           />
 
+          {/* Description */}
           <Reveal immediate delay={0.7}>
             <p className="mt-12 max-w-sm text-sm leading-7 text-slate-500">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Discover delicious food, fresh ingredients, and unforgettable
+              dining experiences. Every dish is prepared with passion and
+              served with love.
             </p>
           </Reveal>
 
-          {/* Buttons: soft coloured shadows are what give them the "floating" look */}
-          <Reveal immediate delay={0.9} className="mt-10 flex flex-wrap gap-2">
-            <ActionButtons />
+          {/* Action buttons */}
+          <Reveal
+            immediate
+            delay={0.9}
+            className="mt-10 flex flex-wrap gap-2"
+          >
+            <ActionButtons/>
           </Reveal>
 
-          {/* Socials + trailing line */}
-          <Reveal immediate delay={1.1} className="mt-16 flex items-center gap-3">
+          {/* Social media links */}
+          <Reveal
+            immediate
+            delay={1.1}
+            className="mt-16 flex items-center gap-3"
+          >
             {socials.map(({ label, Icon, href }) => (
               <a
                 key={label}
                 href={href}
-                aria-label={label}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#121b2b] text-[#121b2b] transition hover:bg-[#121b2b] hover:text-white"
+                aria-label={`Visit our ${label} page`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#121b2b] text-[#121b2b] transition-colors duration-300 hover:bg-[#121b2b] hover:text-white"
               >
-                <Icon size={16} />
+                <Icon size={16} aria-hidden="true" />
               </a>
             ))}
+
             <motion.span
+              aria-hidden="true"
               className="ml-3 h-px w-24 origin-left bg-gray-300"
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 1, ease, delay: 1.5 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 1,
+                ease,
+                delay: shouldReduceMotion ? 0 : 1.5,
+              }}
             />
           </Reveal>
         </div>
 
-        {/* ───────── RIGHT: imagery ───────── */}
+        {/* RIGHT IMAGERY */}
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-          {/* Botanical sketches sit BEHIND the photo (low z-index, pale grey) */}
+
+          {/* Botanical decoration: fern */}
           <Reveal
             immediate
             from="scale"
@@ -121,8 +191,18 @@ const HeroSection = () => {
             delay={0.4}
             className="pointer-events-none absolute -top-16 left-0 -z-10"
           >
-            <Image src="/landingpage/fern.png" alt="" aria-hidden width={260} height={200} />
+            <Image
+              src="/landingpage/backgrounds/fern.png"
+              alt=""
+              aria-hidden="true"
+              width={260}
+              height={200}
+              sizes="260px"
+              style={decorativeImageStyle}
+            />
           </Reveal>
+
+          {/* Botanical decoration: cloverleaf */}
           <Reveal
             immediate
             from="scale"
@@ -130,8 +210,18 @@ const HeroSection = () => {
             delay={0.6}
             className="pointer-events-none absolute -right-20 -top-20 -z-10"
           >
-            <Image src="/landingpage/cloverleaf.png" alt="" aria-hidden width={200} height={260} />
+            <Image
+              src="/landingpage/backgrounds/cloverleaf.png"
+              alt=""
+              aria-hidden="true"
+              width={200}
+              height={260}
+              sizes="200px"
+              style={decorativeImageStyle}
+            />
           </Reveal>
+
+          {/* Botanical decoration: second fern */}
           <Reveal
             immediate
             from="scale"
@@ -139,53 +229,91 @@ const HeroSection = () => {
             delay={0.8}
             className="pointer-events-none absolute -right-44 bottom-16 -z-10"
           >
-            <Image src="/landingpage/fern-2.png" alt="" aria-hidden width={220} height={300} />
+            <Image
+              src="/landingpage/backgrounds/fern-2.png"
+              alt=""
+              aria-hidden="true"
+              width={220}
+              height={300}
+              sizes="220px"
+              style={decorativeImageStyle}
+            />
           </Reveal>
 
-          {/* Photo with uneven corners: rises in while the image inside settles from a zoom */}
+          {/* Main restaurant image */}
           <motion.div
-            className="relative ml-auto aspect-[4/5] w-[78%] overflow-hidden rounded-tl-[100px] rounded-tr-[24px] rounded-br-[100px] rounded-bl-[24px] bg-black"
-            initial={{ opacity: 0, y: 60 }}
+            className="relative ml-auto aspect-4/5 w-[78%] overflow-hidden rounded-tl-[100px] rounded-tr-[24px] rounded-br-[100px] rounded-bl-[24px] bg-black"
+            initial={
+              shouldReduceMotion
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0, y: 60 }
+            }
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.1, ease, delay: 0.3 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 1.1,
+              ease,
+              delay: shouldReduceMotion ? 0 : 0.3,
+            }}
           >
             <motion.div
               className="absolute inset-0"
-              initial={{ scale: 1.25 }}
+              initial={shouldReduceMotion ? { scale: 1 } : { scale: 1.25 }}
               animate={{ scale: 1 }}
-              transition={{ duration: 1.8, ease, delay: 0.3 }}
+              transition={{
+                duration: shouldReduceMotion ? 0 : 1.8,
+                ease,
+                delay: shouldReduceMotion ? 0 : 0.3,
+              }}
             >
               <Image
-                src="/landingpage/restaurant.png"
+                src="/landingpage/restauranttastymomos.png"
                 alt="Warmly lit restaurant interior with pendant lamps and wooden chairs"
                 fill
                 priority
+                loading="eager"
                 sizes="(min-width: 1024px) 40vw, 80vw"
                 className="object-cover"
               />
             </motion.div>
           </motion.div>
 
-          {/* Plate swings in from the left, then floats gently. Use a transparent PNG. */}
+          {/* Floating food platter */}
           <motion.div
             className="absolute -left-2 bottom-10 w-[52%] drop-shadow-[0_24px_30px_rgba(0,0,0,0.35)] sm:-left-6 lg:-left-10"
-            initial={{ opacity: 0, x: -80, rotate: -30 }}
+            initial={
+              shouldReduceMotion
+                ? { opacity: 1, x: 0, rotate: 0 }
+                : { opacity: 0, x: -80, rotate: -30 }
+            }
             animate={{ opacity: 1, x: 0, rotate: 0 }}
-            transition={{ duration: 1.2, ease, delay: 0.8 }}
+            transition={{
+              duration: shouldReduceMotion ? 0 : 1.2,
+              ease,
+              delay: shouldReduceMotion ? 0 : 0.8,
+            }}
           >
             <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
+              animate={
+                shouldReduceMotion ? undefined : { y: [0, -12, 0] }
+              }
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 2,
+              }}
             >
               <Image
-                src="/landingpage/Momo_Platter_with_Dipping_Sauce.png"
-                alt="Plate of fresh papaya salad"
+                src="/landingpage/momo-dish.png"
+                alt="Delicious food platter served with dipping sauce"
                 width={420}
                 height={420}
+                sizes="(min-width: 1024px) 22vw, 42vw"
                 className="h-auto w-full"
               />
             </motion.div>
           </motion.div>
+
         </div>
       </div>
     </section>

@@ -88,7 +88,7 @@ export default function BackToTop() {
                     href={MENU_PDF}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="relative mt-3 block aspect-[3/4] overflow-hidden rounded-xl bg-slate-100"
+                    className="relative mt-3 block aspect-3/4 overflow-hidden rounded-xl bg-slate-100"
                   >
                     <Image src={MENU_PREVIEW} alt="Menu preview" fill sizes="256px" className="object-cover" />
                   </a>

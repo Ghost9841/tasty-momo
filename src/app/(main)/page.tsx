@@ -11,12 +11,12 @@ export default function Home() {
     // MotionProvider turns movement off for visitors who set "reduce motion"
     <MotionProvider>
       <div className="">
-        <HeroSection/>
-        <SpecialDishes/>
-        <WelcomeSection/>
-        <ExpertChef/>
-        <Testimonials/>
-        <Newsletter/>
+        <HeroSection />
+        <SpecialDishes />
+        <WelcomeSection />
+        <ExpertChef />
+        <Testimonials />
+        <Newsletter />
       </div>
     </MotionProvider>
   );
