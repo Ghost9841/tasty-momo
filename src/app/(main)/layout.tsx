@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./../globals.css";
@@ -8,16 +9,22 @@ import Navbar from "@/components/ui/bar/Navbar";
 import BackToTop from "../../components/BackToTop";
 import Footer from "@/components/ui/bar/Footer";
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 const geistSans = Geist({
-  variable: "--font-geist-sans",
   subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,19 +32,30 @@ export const metadata: Metadata = {
   description: "Great food, great experience, great memories.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
+      className={cn(
+        "h-full",
+        "antialiased",
+        geistSans.variable,
+        geistMono.variable,
+        inter.variable,
+        "font-sans"
+      )}
     >
       <body className="min-h-svh flex flex-col cursor-none">
         <Navbar />
         <SmoothCursor />
+
         <SmoothScroll>
           {children}
           <BackToTop />
         </SmoothScroll>
+
         <Footer />
       </body>
     </html>
