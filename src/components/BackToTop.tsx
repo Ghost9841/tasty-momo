@@ -12,17 +12,21 @@ import {
   useReducedMotion,
   useScroll,
 } from 'framer-motion'
-import { ChevronUp, FileText, Headset } from 'lucide-react'
+import { ChevronUp, FileText, Headset, Mail, Phone } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa'
 import { useLenis } from 'lenis/react'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { ease } from '@/lib/motion'
+import { bookingMessage, site, whatsappLink } from '@/lib/site'
 
 const SHOW_AFTER = 400 // px scrolled before the pill appears
+const row =
+  'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#121b2b] transition hover:bg-slate-50'
 // public/whatsapp/Menu_Tasty_Momos_2.pdf is served from the site root, without "public"
 const MENU_PDF = '/whatsapp/Menu_Tasty_Momos_2.pdf'
-const MENU_PDF_SIZE = '2 MB' // update after you compress it
+const MENU_PDF_SIZE = '43 MB' // update after you compress it
 // Optional: a small JPG/WebP of the menu's first page (~100 KB) shown in the popover. null = no preview.
-const MENU_PREVIEW: string | null = '/MenuTastyMomos-01.jpeg' // e.g. '/whatsapp/menu-cover.webp'
+const MENU_PREVIEW: string | null = null // e.g. '/whatsapp/menu-cover.webp'
 
 const btn =
   'flex size-10 items-center justify-center rounded-full text-[#121b2b] transition hover:bg-[#ee7125]/10 hover:text-[#ee7125] active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ee7125]'
@@ -33,6 +37,7 @@ const btn =
 export default function BackToTop() {
   const [show, setShow] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [contactOpen, setContactOpen] = useState(false)
   const lenis = useLenis() // undefined if SmoothScroll isn't mounted, we fall back below
   const reduce = useReducedMotion()
   const pathname = usePathname()
@@ -62,9 +67,10 @@ export default function BackToTop() {
             {/* Menu popover: nothing heavy loads until someone chooses the PDF */}
             <Popover open={menuOpen} onOpenChange={setMenuOpen}>
               <PopoverTrigger>
-                <p aria-label="Menu options" title="Menu" className={btn}>
+                 <p aria-label="Menu options" title="Menu" className={btn}>
                   <FileText size={20} />
                 </p>
+
               </PopoverTrigger>
               <PopoverContent
                 side="left"
@@ -110,11 +116,42 @@ export default function BackToTop() {
                 </div>
               </PopoverContent>
             </Popover>
-            {pathname !== '/contact' && (
-              <Link href="/contact" aria-label="Contact us" className={btn}>
-                <Headset size={20} />
-              </Link>
-            )}
+            {/* Talk to us popover: book on WhatsApp, call, or open the contact page */}
+            <Popover open={contactOpen} onOpenChange={setContactOpen}>
+              <PopoverTrigger>
+                <p aria-label="Talk to us" title="Talk to us" className={btn}>
+                  <Headset size={20} />
+                </p>
+              </PopoverTrigger>
+              <PopoverContent
+                side="left"
+                align="end"
+                sideOffset={14}
+                className="w-64 rounded-2xl border-black/5 bg-white p-2 shadow-[0_20px_40px_-20px_rgba(18,27,43,0.35)]"
+              >
+                <p className="px-3 pb-1 pt-2 text-sm font-semibold text-[#121b2b]">Talk to us</p>
+                <a
+                  href={whatsappLink(bookingMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setContactOpen(false)}
+                  className={row}
+                >
+                  <FaWhatsapp size={18} className="text-[#25D366]" aria-hidden />
+                  Book a table on WhatsApp
+                </a>
+                <a href={`tel:${site.phone.tel}`} onClick={() => setContactOpen(false)} className={row}>
+                  <Phone size={18} className="text-[#ee7125]" aria-hidden />
+                  Call {site.phone.display}
+                </a>
+                {pathname !== '/contact' && (
+                  <Link href="/contact" onClick={() => setContactOpen(false)} className={row}>
+                    <Mail size={18} className="text-[#ee7125]" aria-hidden />
+                    Send a message
+                  </Link>
+                )}
+              </PopoverContent>
+            </Popover>
           </motion.div>
         )}
       </AnimatePresence>

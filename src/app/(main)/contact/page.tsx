@@ -1,21 +1,24 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa'
 import Footer from '@/components/ui/bar/Footer'
 import { serif, sans } from '@/lib/fonts'
 import { MotionProvider, Reveal, MaskText } from '@/lib/motion'
+import { site, whatsappLink } from '@/lib/site'
 import ContactForm from './ContactForm'
-
 
 export const metadata: Metadata = {
   title: 'Contact us | Tasty Momos',
   description: 'Book a table, ask a question or plan an event with Tasty Momos.',
 }
 
-// TODO: replace every value below with your real details
+// Phone and WhatsApp come from src/lib/site.ts.
+// TODO: replace the address, email and opening hours below with your real details
 const info = [
   { Icon: MapPin, title: 'Visit us', lines: ['Your street address', 'City, Postcode'] },
-  { Icon: Phone, title: 'Call us', lines: ['+44 0000 000000'], href: 'tel:+440000000000' },
+  { Icon: Phone, title: 'Call us', lines: [site.phone.display], href: `tel:${site.phone.tel}` },
+  { Icon: FaWhatsapp, title: 'WhatsApp', lines: ['Chat with us on WhatsApp'], href: whatsappLink('Hi Tasty Momos!') },
   { Icon: Mail, title: 'Email us', lines: ['hello@yourdomain.com'], href: 'mailto:hello@yourdomain.com' },
   { Icon: Clock, title: 'Opening hours', lines: ['Mon – Fri: 00:00 – 00:00', 'Sat – Sun: 00:00 – 00:00'] },
 ]
@@ -73,7 +76,12 @@ export default function ContactPage() {
                       </h2>
                       {lines.map((l) =>
                         href ? (
-                          <a key={l} href={href} className="mt-1 block text-sm text-slate-500 transition hover:text-[#ee7125]">
+                          <a
+                            key={l}
+                            href={href}
+                            {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                            className="mt-1 block text-sm text-slate-500 transition hover:text-[#ee7125]"
+                          >
                             {l}
                           </a>
                         ) : (
@@ -94,6 +102,8 @@ export default function ContactPage() {
             </Reveal>
           </div>
         </section>
+
+        <Footer />
       </main>
     </MotionProvider>
   )

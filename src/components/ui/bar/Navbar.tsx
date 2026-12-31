@@ -1,10 +1,12 @@
 'use client'
 
-import { Button } from '../button'
+import { buttonVariants } from '../button'
 import { Utensils, Menu, ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import CustomLink from './CustomLink'
+import { cn } from '@/lib/utils'
+import { bookingMessage, whatsappLink } from '@/lib/site'
 
 import {
     Sheet,
@@ -17,6 +19,7 @@ import {
 import Image from 'next/image'
 
 import TastyMomoLogo from '@/../public/Tasty_momos_logo.png'
+import BookTableLink from '@/components/BookTableLink'
 
 const navLinks = [
     { href: '/', title: 'Home', number: '01' },
@@ -65,7 +68,7 @@ const Navbar = () => {
 
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-3 text-2xl font-bold">
-                        <Image src={TastyMomoLogo} alt='Logo Image' height={256} width={128}/>
+                        <Image src={TastyMomoLogo} alt='Logo Image' height={256} width={128} />
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -81,13 +84,9 @@ const Navbar = () => {
                         </ul>
                     </div>
 
-                    {/* Desktop Booking */}
+                    {/* Desktop Booking: opens WhatsApp */}
                     <div className="hidden lg:block">
-                        <Button
-                            className="bg-[#ee7125] text-white hover:bg-[#d96019] rounded-bl-none rounded-tr-none px-6 py-6 shadow-sm"
-                        >
-                            Book a table
-                        </Button>
+                        <BookTableLink className="bg-[#ee7125] text-white hover:bg-[#d96019] rounded-bl-none rounded-tr-none px-6 py-6 shadow-sm" />
                     </div>
 
                     {/* Mobile Navigation */}
@@ -164,7 +163,6 @@ const Navbar = () => {
                                 </div>
 
                                 {/* Booking Section */}
-                                {/* Booking Section */}
                                 <motion.div
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
@@ -172,11 +170,20 @@ const Navbar = () => {
                                     className="px-7 mt-10"
                                 >
                                     <SheetClose
+                                        nativeButton={false}
                                         render={
-                                            <Button className="w-full h-14 bg-[#ee7125] hover:bg-[#d96019] text-white text-base font-semibold rounded-bl-none rounded-tr-none shadow-md">
+                                            <a
+                                                href={whatsappLink(bookingMessage)}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className={cn(
+                                                    buttonVariants(),
+                                                    'w-full h-14 bg-[#ee7125] hover:bg-[#d96019] text-white text-base font-semibold rounded-bl-none rounded-tr-none shadow-md'
+                                                )}
+                                            >
                                                 Book a table
                                                 <ArrowUpRight size={19} className="ml-2" />
-                                            </Button>
+                                            </a>
                                         }
                                     />
 
