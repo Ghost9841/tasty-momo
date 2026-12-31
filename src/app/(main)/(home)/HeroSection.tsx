@@ -4,7 +4,7 @@
 import Image from 'next/image'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Gelasio, Inter } from 'next/font/google'
-import { FaFacebook, FaInstagram, FaTwitter } from 'react-icons/fa'
+import { FaFacebook, FaInstagram, FaTiktok } from 'react-icons/fa'
 
 import { Reveal, MaskText, ease } from '@/lib/motion'
 import ActionButtons from '@/components/ActionButtons'
@@ -22,19 +22,19 @@ const sans = Inter({
 // Social links
 const socials = [
   {
-    label: 'Facebook',
+    label: 'Tasty Momos Facebook',
     Icon: FaFacebook,
-    href: '#',
+    href: 'https://www.facebook.com/profile.php?id=61583526064691',
   },
   {
-    label: 'Instagram',
+    label: 'Tasty Momos Instagram',
     Icon: FaInstagram,
-    href: '#',
+    href: 'https://www.instagram.com/tastymomos25',
   },
   {
-    label: 'Twitter',
-    Icon: FaTwitter,
-    href: '#',
+    label: 'Tasty Momos Twitter',
+    Icon: FaTiktok,
+    href: 'https://www.tiktok.com/@tasty.momos.staff',
   },
 ]
 
