@@ -9,36 +9,16 @@ import { Reveal, MaskText, stagger, rise, popIn, viewportOnce, ease } from '@/li
 const serif = Gelasio({ subsets: ['latin'], weight: ['500', '600', '700'] })
 const sans = Inter({ subsets: ['latin'] })
 
-const dishes = [
-  {
-    id: 1,
-    name: 'Lumpia with Sauce',
-    description: 'Lorem ipsum dolor sit , consectetur adipiscing elit, sed do eiusmod tempor',
-    price: 12,
-    image: '/landingpage/dish-1-1.png', // transparent PNG, cropped to the plate
-  },
-  {
-    id: 2,
-    name: 'Fish and Veggie',
-    description: 'Lorem ipsum dolor sit , consectetur adipiscing elit, sed do eiusmod tempor',
-    price: 12,
-    image: '/landingpage/dish-2-1.png',
-  },
-  {
-    id: 3,
-    name: 'Tofu Chili',
-    description: 'Lorem ipsum dolor sit , consectetur adipiscing elit, sed do eiusmod tempor',
-    price: 12,
-    image: '/landingpage/dish-5.png',
-  },
-  {
-    id: 4,
-    name: 'Egg and Cucumber',
-    description: 'Lorem ipsum dolor sit , consectetur adipiscing elit, sed do eiusmod tempor',
-    price: 12,
-    image: '/landingpage/dish-4.png',
-  },
-]
+// Shape of one card. The data comes from the database (see getSpecialDishes in src/db/queries.ts)
+export type SpecialDishCard = {
+  id: number
+  name: string
+  description: string
+  price: string // already formatted, e.g. "£12" or "£7.99"
+  image: string
+}
+
+const SUBTITLE = 'A few of our favourites.' // TODO: your own line
 
 // The plate drops in and untwists after its card has risen
 const plateIn: Variants = {
@@ -46,9 +26,12 @@ const plateIn: Variants = {
   show: { opacity: 1, y: 0, rotate: 0, scale: 1, transition: { duration: 1, ease, delay: 0.2 } },
 }
 
-const SpecialDishes = () => {
+const SpecialDishes = ({ dishes }: { dishes: SpecialDishCard[] }) => {
   // The first card starts "selected" (white fill). Hover/focus moves the highlight.
-  const [active, setActive] = useState(1)
+  const [active, setActive] = useState<number | null>(dishes[0]?.id ?? null)
+
+  // Nothing marked active in the dashboard: hide the whole section
+  if (dishes.length === 0) return null
 
   return (
     <section
@@ -99,20 +82,18 @@ const SpecialDishes = () => {
           className={`${serif.className} text-4xl font-semibold tracking-tight text-[#121b2b] md:text-5xl`}
         />
         <Reveal delay={0.2}>
-          <p className="mt-6 text-sm leading-7 text-slate-500">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-            eiusmod tempor incididunt
-          </p>
+          <p className="mt-6 text-sm leading-7 text-slate-500">{SUBTITLE}</p>
         </Reveal>
       </div>
 
-      {/* Cards: rise one after another, then each plate drops in */}
+      {/* Cards: rise one after another, then each plate drops in.
+          Flex + centred, so a row with fewer cards stays in the middle. */}
       <motion.div
         variants={stagger(0.15, 0.2)}
         initial="hidden"
         whileInView="show"
         viewport={viewportOnce}
-        className="mx-auto mt-28 grid max-w-6xl gap-x-6 gap-y-28 px-6 sm:grid-cols-2 lg:grid-cols-4"
+        className="mx-auto mt-28 flex max-w-6xl flex-wrap justify-center gap-x-6 gap-y-28 px-6"
       >
         {dishes.map((dish) => {
           const isActive = dish.id === active
@@ -127,7 +108,7 @@ const SpecialDishes = () => {
               onFocus={() => setActive(dish.id)}
               // Uneven corners: big top-left + bottom-right, small on the other two.
               // Only colour/shadow use CSS transitions, so they don't fight the motion transforms.
-              className={`relative rounded-tl-[44px] rounded-tr-[14px] rounded-br-[44px] rounded-bl-[14px] border-2 px-6 pb-12 pt-32 text-center outline-none transition-[background-color,border-color,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-[#121b2b] ${
+              className={`relative w-full max-w-sm rounded-tl-[44px] rounded-tr-[14px] rounded-br-[44px] rounded-bl-[14px] border-2 px-6 pb-12 pt-32 text-center outline-none transition-[background-color,border-color,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-[#121b2b] sm:w-[calc(50%-0.75rem)] sm:max-w-none lg:w-[calc(25%-1.125rem)] ${
                 isActive
                   ? 'border-white bg-white shadow-[0_20px_40px_-20px_rgba(18,27,43,0.25)]'
                   : 'border-white/90 bg-transparent'
@@ -155,9 +136,9 @@ const SpecialDishes = () => {
                   {/* Price badge pops in last */}
                   <motion.span
                     variants={popIn(0.7)}
-                    className="absolute -right-3 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-[#121b2b] text-sm font-semibold text-white shadow-[0_10px_18px_-6px_rgba(18,27,43,0.5)]"
+                    className="absolute -right-3 top-4 flex h-11 min-w-11 items-center justify-center rounded-full bg-[#121b2b] px-2 text-sm font-semibold text-white shadow-[0_10px_18px_-6px_rgba(18,27,43,0.5)]"
                   >
-                    ${dish.price}
+                    {dish.price}
                   </motion.span>
                 </motion.div>
               </div>

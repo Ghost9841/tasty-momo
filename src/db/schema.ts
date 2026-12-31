@@ -56,6 +56,18 @@ export const heroDishes = pgTable('hero_dishes', {
   active: boolean('active').notNull().default(true),
 })
 
+// The "Our Special Dishes" cards on the home page
+export const specialDishes = pgTable('special_dishes', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  description: text('description').notNull().default(''),
+  pricePence: integer('price_pence').notNull(),
+  imageUrl: text('image_url').notNull(), // Cloudinary link (or a local /public path)
+  sortOrder: integer('sort_order').notNull().default(0),
+  active: boolean('active').notNull().default(true),
+})
+
 export type Category = typeof categories.$inferSelect
 export type MenuItem = typeof menuItems.$inferSelect
 export type HeroDish = typeof heroDishes.$inferSelect
+export type SpecialDish = typeof specialDishes.$inferSelect

@@ -2,9 +2,9 @@
 
 import { useState, useTransition } from 'react'
 import { Trash2 } from 'lucide-react'
-import { deleteMenuItem, saveMenuItem } from './actions'
-import type { ActionState } from './types'
-import { card, input, label, primaryBtn } from './ui'
+import { deleteMenuItem, saveMenuItem } from '../actions'
+import type { ActionState } from '../types'
+import { card, input, label, primaryBtn } from '../ui'
 
 type Item = {
   id: number

@@ -1,9 +1,9 @@
 'use server'
 
 import { updateTag } from 'next/cache'
-import { eq, max } from 'drizzle-orm'
+import { asc, count, eq, max } from 'drizzle-orm'
 import { db } from '@/db'
-import { heroDishes, menuItems } from '@/db/schema'
+import { heroDishes, menuItems, specialDishes } from '@/db/schema'
 import { parsePrice } from '@/lib/price'
 import { requireAdmin } from '@/lib/require-admin'
 import { isAllowedImageUrl } from '@/lib/images'
@@ -110,4 +110,99 @@ export async function saveHeroDish(fd: FormData): Promise<ActionState> {
 
   updateTag('hero')
   return { ok: true, message: 'Saved' }
+}
+
+/* ---------- Special dishes (home page) ---------- */
+
+const MAX_SPECIAL = 8 // keeps the home page layout tidy
+
+function checkSpecial(
+  name: string,
+  description: string,
+  pricePence: number | null,
+  imageUrl: string
+): string | null {
+  if (!name) return 'Name is required'
+  if (name.length > 60) return 'Name is too long (60 characters max)'
+  if (description.length > 160) return 'Description is too long (160 characters max)'
+  if (pricePence === null) return 'Enter a price like 7.99'
+  if (!imageUrl || !isAllowedImageUrl(imageUrl)) return 'Upload a photo first'
+  return null
+}
+
+export async function saveSpecialDish(fd: FormData): Promise<ActionState> {
+  await requireAdmin()
+  const id = Number(fd.get('id'))
+  const name = text(fd.get('name'))
+  const description = text(fd.get('description'))
+  const pricePence = parsePrice(text(fd.get('price')))
+  const imageUrl = text(fd.get('imageUrl'))
+
+  if (!Number.isInteger(id)) return { ok: false, message: 'Unknown dish' }
+  const problem = checkSpecial(name, description, pricePence, imageUrl)
+  if (problem || pricePence === null) return { ok: false, message: problem ?? 'Invalid price' }
+
+  await db
+    .update(specialDishes)
+    .set({ name, description, pricePence, imageUrl, active: fd.get('active') === 'on' })
+    .where(eq(specialDishes.id, id))
+
+  updateTag('special')
+  return { ok: true, message: 'Saved' }
+}
+
+export async function addSpecialDish(fd: FormData): Promise<ActionState> {
+  await requireAdmin()
+  const name = text(fd.get('name'))
+  const description = text(fd.get('description'))
+  const pricePence = parsePrice(text(fd.get('price')))
+  const imageUrl = text(fd.get('imageUrl'))
+
+  const problem = checkSpecial(name, description, pricePence, imageUrl)
+  if (problem || pricePence === null) return { ok: false, message: problem ?? 'Invalid price' }
+
+  const [{ n, top }] = await db
+    .select({ n: count(), top: max(specialDishes.sortOrder) })
+    .from(specialDishes)
+  if (n >= MAX_SPECIAL) {
+    return { ok: false, message: `The home page fits up to ${MAX_SPECIAL} dishes. Remove one first.` }
+  }
+
+  await db.insert(specialDishes).values({
+    name,
+    description,
+    pricePence,
+    imageUrl,
+    sortOrder: (top ?? -1) + 1,
+  })
+
+  updateTag('special')
+  return { ok: true, message: 'Added' }
+}
+
+export async function deleteSpecialDish(id: number): Promise<void> {
+  await requireAdmin()
+  if (!Number.isInteger(id)) return
+  await db.delete(specialDishes).where(eq(specialDishes.id, id))
+  updateTag('special')
+}
+
+export async function moveSpecialDish(id: number, dir: 'up' | 'down'): Promise<void> {
+  await requireAdmin()
+  const rows = await db
+    .select({ id: specialDishes.id })
+    .from(specialDishes)
+    .orderBy(asc(specialDishes.sortOrder), asc(specialDishes.id))
+
+  const i = rows.findIndex((r) => r.id === id)
+  const j = dir === 'up' ? i - 1 : i + 1
+  if (i < 0 || j < 0 || j >= rows.length) return
+
+  // renumber 0..n-1 after the swap so equal sort values can never break the order
+  const order = rows.map((r) => r.id)
+  ;[order[i], order[j]] = [order[j], order[i]]
+  for (const [pos, rid] of order.entries()) {
+    await db.update(specialDishes).set({ sortOrder: pos }).where(eq(specialDishes.id, rid))
+  }
+  updateTag('special')
 }

@@ -19,6 +19,10 @@ export default function DashboardHome() {
           <h2 className="font-semibold">Hero dishes</h2>
           <p className="mt-1 text-sm text-slate-600">The momo shown at the top of the menu page.</p>
         </Link>
+        <Link href="/dashboard/special" className={`${card} transition hover:border-[#ee7125]`}>
+          <h2 className="font-semibold">Special dishes</h2>
+          <p className="mt-1 text-sm text-slate-600">The featured dishes on the home page: photos, names, prices.</p>
+        </Link>
       </div>
     </div>
   )

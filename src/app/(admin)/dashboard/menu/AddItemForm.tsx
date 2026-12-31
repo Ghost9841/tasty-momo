@@ -1,9 +1,9 @@
 'use client'
 
 import { useRef, useState, useTransition } from 'react'
-import { addMenuItem } from './actions'
-import type { ActionState } from './types'
-import { input, label, primaryBtn } from './ui'
+import { addMenuItem } from '../actions'
+import type { ActionState } from '../types'
+import { input, label, primaryBtn } from '../ui'
 
 export default function AddItemForm({
   categoryId,

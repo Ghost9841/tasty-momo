@@ -2,12 +2,13 @@ import 'server-only'
 import { cacheLife, cacheTag } from 'next/cache'
 import { asc, eq } from 'drizzle-orm'
 import { db } from './index'
-import { categories, heroDishes, menuItems } from './schema'
-import { formatPrice } from '@/lib/price'
+import { categories, heroDishes, menuItems, specialDishes } from './schema'
+import { formatPrice, formatPriceShort } from '@/lib/price'
 // Same shapes the components already use, so they barely change.
 // (These point at the folder your seed script imports from. Adjust if yours differs.)
 import type { Item, Section } from '@/app/(main)/menu/menuData'
 import type { Dish } from '@/app/(main)/menu/dataMomo'
+import type { SpecialDishCard } from '@/app/(main)/(home)/SpecialDishes'
 
 /* Both functions are cached ("use cache") so the /menu page can be built ahead of time.
    - cacheTag: the dashboard calls updateTag('menu') / updateTag('hero') after a save,
@@ -74,6 +75,27 @@ export async function getHeroDishes(): Promise<Dish[]> {
     tagline: r.tagline,
     blurb: r.blurb,
     details: r.details,
+    image: r.imageUrl,
+  }))
+}
+
+/* The "Our Special Dishes" cards on the home page (only the ones marked active). */
+export async function getSpecialDishes(): Promise<SpecialDishCard[]> {
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('special')
+
+  const rows = await db
+    .select()
+    .from(specialDishes)
+    .where(eq(specialDishes.active, true))
+    .orderBy(asc(specialDishes.sortOrder), asc(specialDishes.id))
+
+  return rows.map((r) => ({
+    id: r.id,
+    name: r.name,
+    description: r.description,
+    price: formatPriceShort(r.pricePence),
     image: r.imageUrl,
   }))
 }

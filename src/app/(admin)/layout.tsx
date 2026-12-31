@@ -15,6 +15,7 @@ const links = [
   { href: '/dashboard', label: 'Overview' },
   { href: '/dashboard/menu', label: 'Menu' },
   { href: '/dashboard/hero', label: 'Hero dishes' },
+  { href: '/dashboard/special', label: 'Special dishes' },
 ]
 
 // Reads the session cookie, so it must live inside <Suspense> (request-time work).
@@ -38,8 +39,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   </Link>
                 ))}
               </nav>
-                      <SmoothCursor />
-              
+              <SmoothCursor/>
               <div className="ml-auto flex items-center gap-4 text-sm">
                 <a href="/menu" target="_blank" className="text-[#ee7125] hover:underline">
                   View live menu ↗
