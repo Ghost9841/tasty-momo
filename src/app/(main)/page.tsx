@@ -1,5 +1,4 @@
 import HeroSection from "./(home)/HeroSection";
-import Footer from "@/components/ui/bar/Footer";
 import SpecialDishes from "./(home)/SpecialDishes";
 import WelcomeSection from "./(home)/WelcomeSection";
 import ExpertChef from "./(home)/ExpertChef";

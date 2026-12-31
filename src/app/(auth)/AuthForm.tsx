@@ -3,6 +3,8 @@
 import { useActionState } from 'react'
 import Link from 'next/link'
 import type { AuthState } from './actions'
+import Image from 'next/image'
+import TastyMomoLogo from '@/../public/Tasty_momos_logo.png'
 
 const field =
   'w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-[#121b2b] outline-none transition placeholder:text-slate-400 focus:border-[#121b2b] focus:ring-2 focus:ring-[#121b2b]/10'
@@ -20,11 +22,23 @@ export default function AuthForm({
 
   return (
     <main className="grid min-h-screen place-items-center bg-[#f3f5f4] px-6 py-16">
+        <a
+          href="#"
+          className="flex flex-col items-center gap-2 font-medium"
+        >
+          <div className="flex size-32 items-center justify-center rounded-md">
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-3 text-2xl font-bold">
+              <Image src={TastyMomoLogo} alt='Logo Image' height={500} width={500} />
+            </Link>
+          </div>
+        </a>
       <form
         action={formAction}
         className="w-full max-w-sm rounded-tl-[48px] rounded-tr-[14px] rounded-br-[48px] rounded-bl-[14px] bg-white p-8 shadow-[0_20px_40px_-24px_rgba(18,27,43,0.25)]"
       >
-        <h1 className="text-2xl font-semibold text-[#121b2b]">
+
+        <h1 className="mt-8 text-2xl font-semibold text-[#121b2b]">
           {signUp ? 'Create account' : 'Sign in'}
         </h1>
 

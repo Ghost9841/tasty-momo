@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
-import "./globals.css";
+import "./../globals.css";
 import { cn } from "@/lib/utils";
 import { SmoothCursor } from "@/components/ui/smooth-cursor";
 import SmoothScroll from "@/components/ui/SmoothScroll";
@@ -32,13 +32,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-sans", inter.variable)}
     >
       <body className="min-h-svh flex flex-col cursor-none">
-          <Navbar/>
+        <Navbar />
         <SmoothCursor />
         <SmoothScroll>
           {children}
-          <BackToTop/>
+          <BackToTop />
         </SmoothScroll>
-        <Footer/>
+        <Footer />
       </body>
     </html>
   );
