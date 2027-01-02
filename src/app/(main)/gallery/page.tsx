@@ -53,8 +53,6 @@ const GalleryPage = () => {
             <GalleryGrid photos={PHOTOS} />
           </div>
         </section>
-
-        <Footer />
       </main>
     </MotionProvider>
   )

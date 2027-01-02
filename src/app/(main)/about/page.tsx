@@ -196,8 +196,6 @@ export default function AboutPage() {
             </div>
           </Reveal>
         </section>
-
-        <Footer />
       </main>
     </MotionProvider>
   )

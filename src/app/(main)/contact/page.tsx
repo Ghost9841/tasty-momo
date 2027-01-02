@@ -102,8 +102,6 @@ export default function ContactPage() {
             </Reveal>
           </div>
         </section>
-
-        <Footer />
       </main>
     </MotionProvider>
   )

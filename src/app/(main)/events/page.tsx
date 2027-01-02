@@ -174,8 +174,6 @@ export default function EventsPage() {
             </div>
           </Reveal>
         </section>
-
-        <Footer />
       </main>
     </MotionProvider>
   )
