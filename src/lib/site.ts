@@ -18,3 +18,7 @@ export function whatsappLink(message?: string) {
 // Pre-filled WhatsApp message for party / group enquiries
 export const eventMessage =
   "Hi Tasty Momos! I'd like to plan an event.\n\nType (group / birthday / get-together): \nGuests: \nDate: \nTime: "
+
+// Pre-filled WhatsApp message for "Order this" on a menu item
+export const orderMessage = (name: string, price: string) =>
+  `Hi Tasty Momos! I'd like to order:\n• ${name} (${price})\n\nQuantity: `
