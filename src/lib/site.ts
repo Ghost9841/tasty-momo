@@ -14,3 +14,7 @@ export function whatsappLink(message?: string) {
   const base = `https://wa.me/${site.whatsapp}`
   return message ? `${base}?text=${encodeURIComponent(message)}` : base
 }
+
+// Pre-filled WhatsApp message for party / group enquiries
+export const eventMessage =
+  "Hi Tasty Momos! I'd like to plan an event.\n\nType (group / birthday / get-together): \nGuests: \nDate: \nTime: "
