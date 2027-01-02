@@ -1,9 +1,10 @@
+
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+
   turbopack: {
     rules: {
       "*.css": {
@@ -12,9 +13,18 @@ const nextConfig: NextConfig = {
       },
     },
   },
+
   images: {
     remotePatterns: [
-      { protocol: 'https', hostname: 'res.cloudinary.com', pathname: '/YOUR_CLOUD_NAME/**' },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        pathname: "/dc7ecsme/**",
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      }
     ],
   },
 };

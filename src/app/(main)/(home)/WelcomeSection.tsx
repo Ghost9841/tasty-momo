@@ -64,32 +64,100 @@ const WelcomeSection = () => {
           >
             <motion.div style={{ rotate }}>
               <Image
-                src="/landingpage/dish-22.png"
+                src="/landingpage/ChickenTandoori.png"
                 alt="Plate of fresh papaya salad"
                 width={520}
                 height={520}
-                className="h-full w-full"
+                className="h-auto w-full"
               />
             </motion.div>
           </motion.div>
 
-          {/* Leaves are static in the scroll turn, they just pop in around the plate */}
-          <Reveal from="scale" delay={0.5} className="absolute -left-6 top-[18%] w-[22%]">
-            <Image src="/landingpage/leaf-1.png" alt="" aria-hidden width={100} height={100}
-              className="h-auto w-full -rotate-12" />
+          {/* Leaves pop in and rotate with the scroll */}
+          <Reveal
+            from="scale"
+            delay={0.5}
+            className="absolute -left-6 top-[18%] w-[22%]"
+          >
+            <motion.div
+              style={{
+                rotate: useTransform(rotate, (v) => v - 45),
+              }}
+            >
+              <Image
+                src="/landingpage/backgrounds/leaf-1.png"
+                alt=""
+                aria-hidden
+                width={100}
+                height={100}
+                className="h-auto w-full"
+              />
+            </motion.div>
           </Reveal>
-          <Reveal from="scale" delay={0.65} className="absolute -top-2 right-[-4%] w-[26%]">
-            <Image src="/landingpage/leaf-3.png" alt="" aria-hidden width={110} height={110}
-              className="h-auto w-full" />
+
+          <Reveal
+            from="scale"
+            delay={0.65}
+            className="absolute -top-2 right-[-4%] w-[26%]"
+          >
+            <motion.div
+              style={{
+                rotate: useTransform(rotate, (v) => v + 30),
+              }}
+            >
+              <Image
+                src="/landingpage/backgrounds/leaf-3.png"
+                alt=""
+                aria-hidden
+                width={110}
+                height={110}
+                className="h-auto w-full"
+              />
+            </motion.div>
           </Reveal>
-          <Reveal from="scale" delay={0.8} className="absolute -bottom-2 left-[8%] w-[28%]">
-            <Image src="/landingpage/leaf-2.png" alt="" aria-hidden width={100} height={100}
-              className="h-auto w-full" />
+
+          <Reveal
+            from="scale"
+            delay={0.8}
+            className="absolute -bottom-2 left-[8%] w-[28%]"
+          >
+            <motion.div
+              style={{
+                rotate: useTransform(rotate, (v) => v - 20),
+              }}
+            >
+              <Image
+                src="/landingpage/backgrounds/leaf-2.png"
+                alt=""
+                aria-hidden
+                width={100}
+                height={100}
+                className="h-auto w-full"
+              />
+            </motion.div>
           </Reveal>
-          <Reveal from="scale" delay={0.95} className="absolute -bottom-2 left-[68%] w-[28%]">
-            <Image src="/landingpage/leaf-4.png" alt="" aria-hidden width={110} height={110}
-              className="h-auto w-full rotate-[80deg]" />
+
+          <Reveal
+            from="scale"
+            delay={0.95}
+            className="absolute -bottom-2 left-[68%] w-[28%]"
+          >
+            <motion.div
+              style={{
+                rotate: useTransform(rotate, (v) => v + 60),
+              }}
+            >
+              <Image
+                src="/landingpage/backgrounds/leaf-4.png"
+                alt=""
+                aria-hidden
+                width={110}
+                height={110}
+                className="h-auto w-full"
+              />
+            </motion.div>
           </Reveal>
+
         </div>
 
         {/* Copy */}
@@ -100,8 +168,10 @@ const WelcomeSection = () => {
           />
           <Reveal delay={0.25}>
             <p className="mt-6 max-w-xs text-sm leading-7 text-slate-500">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-              eiusmod tempor incididunt ut labore et dolore magna aliqua.
+              Experience the authentic taste of Nepal at Tasty Momos. From freshly
+              handmade momos to delicious traditional Nepali dishes, every meal
+              is prepared with love, fresh ingredients, and rich Himalayan
+              flavours. Come hungry, leave happy!
             </p>
           </Reveal>
           <Reveal delay={0.4}>

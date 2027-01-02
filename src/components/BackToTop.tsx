@@ -24,9 +24,9 @@ const row =
   'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-[#121b2b] transition hover:bg-slate-50'
 // public/whatsapp/Menu_Tasty_Momos_2.pdf is served from the site root, without "public"
 const MENU_PDF = '/whatsapp/Menu_Tasty_Momos_2.pdf'
-const MENU_PDF_SIZE = '43 MB' // update after you compress it
+const MENU_PDF_SIZE = '2 MB' // update after you compress it
 // Optional: a small JPG/WebP of the menu's first page (~100 KB) shown in the popover. null = no preview.
-const MENU_PREVIEW: string | null = null // e.g. '/whatsapp/menu-cover.webp'
+const MENU_PREVIEW: string | null = '/MenuTastyMomos-01.jpeg' // e.g. '/whatsapp/menu-cover.webp'
 
 const btn =
   'flex size-10 items-center justify-center rounded-full text-[#121b2b] transition hover:bg-[#ee7125]/10 hover:text-[#ee7125] active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ee7125]'

@@ -21,7 +21,6 @@ export default async function Home() {
         <ExpertChef/>
         <Testimonials/>
         <Newsletter/>
-        <Footer/>
       </div>
     </MotionProvider>
   );

@@ -7,19 +7,56 @@ import { Star } from 'lucide-react'
 import { serif, sans } from '@/lib/fonts'
 import { Reveal, MaskText, stagger, popIn, ease, viewportOnce } from '@/lib/motion'
 
+
 const testimonials = [
-  { id: 1, name: 'Ama Ampomah', role: 'CEO & Founder Inc', avatar: '/avatars/ama.jpg', rating: 5,
-    quote: 'Lorem ipsum dolor sit amet consectetur. Tortor massa nisl quam sit. Vitae congue ultrices neque penatibus mi in quisque. Leo in cursus enim magnis ante. Proin iaculis platea ipsum sagittis ac eu aliquam quis. Ornare tincidunt tempus semper.' },
-  { id: 2, name: 'Kweku Asante', role: 'CEO & Founder Inc', avatar: '/avatars/kweku.jpg', rating: 5,
-    quote: 'Lorem ipsum dolor sit amet consectetur. Tortor massa nisl quam sit. Vitae congue ultrices neque penatibus mi in quisque. Leo in cursus enim magnis ante. Proin iaculis platea ipsum sagittis ac eu aliquam quis. Ornare tincidunt tempus semper.' },
-  { id: 3, name: 'Customer Three', role: 'Food Blogger', avatar: '/avatars/three.jpg', rating: 5,
-    quote: 'Lorem ipsum dolor sit amet consectetur. Tortor massa nisl quam sit. Vitae congue ultrices neque penatibus mi in quisque. Leo in cursus enim magnis ante. Proin iaculis platea ipsum sagittis ac eu aliquam quis. Ornare tincidunt tempus semper.' },
-  { id: 4, name: 'Customer Four', role: 'Regular Guest', avatar: '/avatars/four.jpg', rating: 4,
-    quote: 'Lorem ipsum dolor sit amet consectetur. Tortor massa nisl quam sit. Vitae congue ultrices neque penatibus mi in quisque. Leo in cursus enim magnis ante. Proin iaculis platea ipsum sagittis ac eu aliquam quis. Ornare tincidunt tempus semper.' },
-  { id: 5, name: 'Customer Five', role: 'Event Planner', avatar: '/avatars/five.jpg', rating: 5,
-    quote: 'Lorem ipsum dolor sit amet consectetur. Tortor massa nisl quam sit. Vitae congue ultrices neque penatibus mi in quisque. Leo in cursus enim magnis ante. Proin iaculis platea ipsum sagittis ac eu aliquam quis. Ornare tincidunt tempus semper.' },
-  { id: 6, name: 'Customer Six', role: 'Local Guide', avatar: '/avatars/six.jpg', rating: 5,
-    quote: 'Lorem ipsum dolor sit amet consectetur. Tortor massa nisl quam sit. Vitae congue ultrices neque penatibus mi in quisque. Leo in cursus enim magnis ante. Proin iaculis platea ipsum sagittis ac eu aliquam quis. Ornare tincidunt tempus semper.' },
+  {
+    id: 1,
+    name: 'Ama Ampomah',
+    role: 'Happy Customer',
+    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop&crop=faces',
+    rating: 5,
+    quote: 'Absolutely loved the steamed chicken momos! They were soft, juicy, and full of flavour. The dipping sauce made them even better!'
+  },
+  {
+    id: 2,
+    name: 'Kweku Asante',
+    role: 'Food Lover',
+    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&crop=faces',
+    rating: 5,
+    quote: 'The mixed chow mein was delicious! Fresh vegetables, perfectly cooked noodles, and amazing flavour. Great food and generous portions!'
+  },
+  {
+    id: 3,
+    name: 'Customer Three',
+    role: 'Food Enthusiast',
+    avatar: 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&h=200&fit=crop&crop=faces',
+    rating: 5,
+    quote: 'The chicken Thakali set was fresh, flavourful, and truly satisfying. A wonderful taste of traditional Nepali food!'
+  },
+  {
+    id: 4,
+    name: 'Customer Four',
+    role: 'Regular Guest',
+    avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&h=200&fit=crop&crop=faces',
+    rating: 5,
+    quote: 'The mixed Thukpa is amazing! A warm, comforting bowl packed with noodles, vegetables, and delicious spices!'
+  },
+  {
+    id: 5,
+    name: 'Customer Five',
+    role: 'Happy Guest',
+    avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=200&h=200&fit=crop&crop=faces',
+    rating: 5,
+    quote: 'Amazing food, friendly service, and a lovely atmosphere. Everything tastes freshly prepared. The momos are my favourite!'
+  },
+  {
+    id: 6,
+    name: 'Customer Six',
+    role: 'Local Food Lover',
+    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop&crop=faces',
+    rating: 5,
+    quote: 'A wonderful place to enjoy delicious food. Great variety, generous portions, and excellent value!'
+  },
 ]
 
 const GAP = 24 // matches gap-6
